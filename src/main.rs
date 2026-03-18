@@ -286,18 +286,22 @@ async fn main() {
     let data_dir = PathBuf::from(std::env::var("MARKCLAW_DATA")
         .unwrap_or_else(|_| "./data".to_string()));
     
-    // Determine frontend path
+    // Determine frontend path - check multiple locations
     let frontend_path = std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|p| p.to_path_buf()))
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("frontend");
+        .join("frontend/dist");
     
-    // Fallback to local frontend path
+    // Fallback paths in order of preference
     let frontend_path = if frontend_path.join("index.html").exists() {
         frontend_path
-    } else {
+    } else if PathBuf::from("./frontend/dist").join("index.html").exists() {
+        PathBuf::from("./frontend/dist")
+    } else if PathBuf::from("./frontend").join("index.html").exists() {
         PathBuf::from("./frontend")
+    } else {
+        PathBuf::from("./dist")
     };
     
     info!("Frontend path: {:?}", frontend_path);
