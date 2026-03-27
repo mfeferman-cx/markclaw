@@ -361,9 +361,9 @@ async fn main() {
         .layer(TraceLayer::new_for_http())
         .with_state(app_state);
     
-    // Start API server on port 8080
-    let addr = SocketAddr::from(([0, 0, 0, 0], 8080));
-    info!("API server listening on http://localhost:8080");
+    // Start API server on port 8090
+    let addr = SocketAddr::from(([0, 0, 0, 0], 8090));
+    info!("MarkClaw server listening on http://localhost:8090");
     
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();
